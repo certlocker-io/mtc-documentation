@@ -4,7 +4,7 @@
 
 Implementation evidence for ACME issuance and retrieval of standalone Merkle Tree Certificates, and for storage and installation of the standalone certificate and the later landmark-relative certificate.
 
-This repository is the joint note from [TrustAsia](trust-asia.md) (issuance) and [CertLocker](certlocker.md) (storage and installation).
+This repository is the joint note from [TrustAsia](TrustAsia.md) (issuance) and [CertLocker](certlocker.md) (storage and installation).
 
 Readers are assumed to know ACME ([RFC 8555](https://www.rfc-editor.org/rfc/rfc8555)) and the PLANTS Merkle Tree Certificates work.
 
@@ -13,7 +13,7 @@ Readers are assumed to know ACME ([RFC 8555](https://www.rfc-editor.org/rfc/rfc8
 | Document | Role in this report |
 | --- | --- |
 | [draft-ietf-plants-merkle-tree-certs-08](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) | Protocol. ACME issuance and the `acme-optional-alternate` retrieval pattern are Section 9. CA identifiers are Section 5.1. Standalone and landmark-relative certificate construction are Sections 6.3 and 6.4. |
-| [draft-ietf-acme-profiles](https://datatracker.ietf.org/doc/draft-ietf-acme-profiles/) | How the client names the MTC product on `newOrder`. |
+| [draft-ietf-acme-profiles](https://datatracker.ietf.org/doc/draft-ietf-acme-profiles/) | How the client names the MTC certificates on `newOrder`. |
 | [draft-elkins-plants-enterprise-mtc-deployment-01](https://datatracker.ietf.org/doc/html/draft-elkins-plants-enterprise-mtc-deployment-01) | The deployment draft that asked for this evidence. |
 
 The results below are implementation evidence for these parts of the deployment draft:
@@ -26,7 +26,7 @@ The results below are implementation evidence for these parts of the deployment 
 
 | Party | Scope | Report |
 | --- | --- | --- |
-| [![TrustAsia](images/trustasia-logo.svg)](trust-asia.md) | ACME server, issuance log, cosignatures, standalone certificate, later landmark-relative certificate | [trust-asia.md](trust-asia.md) |
+| [![TrustAsia](images/trustasia-logo.png)](TrustAsia.md) | ACME server, issuance log, cosignatures, standalone certificate, later landmark-relative certificate. Contact [mtc@trustasia.com](mailto:mtc@trustasia.com) | [TrustAsia.md](TrustAsia.md) |
 | [![CertLocker](images/certlocker-logo.svg)](certlocker.md) | Profile selection, retrieval, byte preservation, paired records, installation of both certificates. Contact [mtc@certlocker.io](mailto:mtc@certlocker.io) | [certlocker.md](certlocker.md) |
 
 ## What was exercised
@@ -43,11 +43,11 @@ Categories follow Section 5.3.11.3 of the deployment draft.
 
 | Capability | Level | Where it is described |
 | --- | --- | --- |
-| TrustAsia staging CA: ACME order, domain control validation, issuance of a standalone MTC, later landmark-relative certificate on the same order | Tested interoperability, staging only | [trust-asia.md](trust-asia.md) |
+| TrustAsia staging CA: ACME order, domain control validation, issuance of a standalone MTC, later landmark-relative certificate on the same order | Tested interoperability, staging only | [TrustAsia.md](TrustAsia.md) |
 | CertLocker: select the directory profile, store the standalone artifact, wait, store the landmark-relative artifact, keep the two records linked | Tested interoperability, staging only | [certlocker.md](certlocker.md) |
 | Preservation of certificate bytes and issuance metadata in the certificate manager | Tested as paired inventory records. A byte-level sample is not in this repository yet | [certlocker.md](certlocker.md) |
 | Relying-party validation of the inclusion proof and cosignatures | A certificate-manager storage result. Validation remains the relying party's job | [certlocker.md](certlocker.md) |
-| TLS handshake selection among a classical certificate, a standalone MTC, and a landmark-relative MTC | Tested on [mtcdemo.trustasia.cn](https://mtcdemo.trustasia.cn/) | [trust-asia.md](trust-asia.md) |
+| TLS handshake selection among a classical certificate, a standalone MTC, and a landmark-relative MTC | Tested on [mtcdemo.trustasia.cn](https://mtcdemo.trustasia.cn/) | [TrustAsia.md](TrustAsia.md) |
 | Trust probes the handshake and serves the MTC when the handshake supports it | Tested interoperability, staging demonstration | [certlocker.md](certlocker.md) |
 | Renewal at 75% of certificate lifespan, with an expiry warning | Default behavior of Trust. The probe compares the stored thumbprint with the certificate being served | [certlocker.md](certlocker.md) |
 | Multi-node rollout | CertLocker already installs one certificate on every selected host with a single automation | [certlocker.md](certlocker.md) |
