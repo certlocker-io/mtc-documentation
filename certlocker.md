@@ -2,7 +2,7 @@
 
 简体中文：[certlocker.zh-CN.md](certlocker.zh-CN.md)
 
-CertLocker is the ACME client and certificate manager. This file covers retrieval, preservation, and installation of the standalone certificate and the landmark-relative certificate, and the TLS handshake probe performed by CertLocker's application Trust. Issuance, the staging directory, and the profile catalogue are in the [TrustAsia report](trust-asia.md). The repository index is the [README](README.md).
+CertLocker is the ACME client and certificate manager. This file covers retrieval, preservation, and installation of the standalone certificate and the landmark-relative certificate, and the TLS handshake probe performed by CertLocker's application Trust. Issuance, the staging directory, and the profile catalogue are in the [TrustAsia report](TrustAsia.md). The repository index is the [README](README.md).
 
 ![CertLocker](images/certlocker-logo.svg)
 
@@ -58,7 +58,7 @@ Metadata kept with the pair, as shown by that workflow:
 - the order that produced both certificates
 - which record is the standalone certificate and which is the landmark-relative certificate
 
-A later order under `mtc-47d-07` is a different CA and log. The profile string is part of the record so the two generations stay distinct. See the profile transition in the [TrustAsia report](trust-asia.md).
+A later order under `mtc-47d-07` is a different CA and log. The profile string is part of the record so the two generations stay distinct. See the profile transition in the [TrustAsia report](TrustAsia.md).
 
 ## 4. Retrieval, preservation, and validation
 
@@ -94,7 +94,7 @@ audit true Deployed certificate.name to host.name
 
 The paths and the reload command change with the service. Apache, HAProxy, and IIS through Windows OpenSSH use the same language. Access is a scoped host token, and the route may pass through a bastion, as long as the target is running SSH. One automation installs the same certificate on every selected host, so a name served by many machines is a multi-node rollout of that one script. Trust then probes each host and compares the served thumbprint with the thumbprint it stored.
 
-**Trust.** [Trust](https://trust.certlocker.io) is the CertLocker application that deals with the handshake after the certificates are stored. [mtcdemo.trustasia.cn](https://mtcdemo.trustasia.cn/) is the endpoint that already handles Merkle Tree Certificates at the TLS level: one handshake, one selected certificate, as described in the [TrustAsia report](trust-asia.md). Trust probes that handshake and determines whether it will support an MTC. When the handshake will support an MTC, Trust serves the MTC. When it will not, the handshake stays on the classical certificate.
+**Trust.** [Trust](https://trust.certlocker.io) is the CertLocker application that deals with the handshake after the certificates are stored. [mtcdemo.trustasia.cn](https://mtcdemo.trustasia.cn/) is the endpoint that already handles Merkle Tree Certificates at the TLS level: one handshake, one selected certificate, as described in the [TrustAsia report](TrustAsia.md). Trust probes that handshake and determines whether it will support an MTC. When the handshake will support an MTC, Trust serves the MTC. When it will not, the handshake stays on the classical certificate.
 
 The probe also checks that installation is correct. For each stored certificate, including the standalone record and the landmark-relative record, Trust compares the thumbprint it holds with the thumbprint the endpoint is serving. A match means the certificate on the listener is the certificate in Trust. Trust warns when a certificate is approaching expiry. By default it renews that certificate automatically once 75% of its lifespan has elapsed, installs the replacement, and probes again.
 
@@ -106,9 +106,8 @@ The August public record shows the storage side of this sequence: both records e
 | --- | --- |
 | The standalone certificate and the landmark-relative certificate arrive at different times, on one order. | Model two stored artifacts and one issuance. Surface a state between them. The August names are Certificate Issued, the landmark wait, Landmark Issued, and Complete. |
 | The landmark wait can outlive the moment the standalone certificate is usable. | Persist the standalone record as soon as it arrives, and keep polling the landmark URL. For a new deployment, Section 9.1 specifies installing the standalone certificate while that poll continues. On renewal, the client may wait for the landmark only while the certificates already in service remain valid. |
-| Profile names on this directory changed after the run. | The August request used `mtc-47d`. On 18 November 2026 a new order with that name produces `invalidProfile`. Refresh `meta.profiles` before `newOrder`. Keep the original profile string on the stored records. Details are in the [TrustAsia report](trust-asia.md). |
+| Profile names on this directory changed after the run. | The August request used `mtc-47d`. On 18 November 2026 a new order with that name produces `invalidProfile`. Refresh `meta.profiles` before `newOrder`. Keep the original profile string on the stored records. Details are in the [TrustAsia report](TrustAsia.md). |
 | `renewalInfo` is on the directory, and the landmark has its own `Retry-After`. | Poll the landmark URL on the landmark's schedule. That wait is the second certificate of the current order. Trust's renewal is a later order: by default it runs at 75% of the certificate's lifespan. |
-| Unknown directory members are present. | Ignore them. The staging directory includes one, documented in the TrustAsia report. |
 | Two generations of 47-day profile use different CAs and logs. | A stored `mtc-47d` certificate and a new `mtc-47d-07` certificate are separate inventory items. Installing the new one does not retire the old one's trust-anchor configuration by profile name alone. |
 
 ## 7. Reproduction and limitations
@@ -133,7 +132,7 @@ The published evidence is the workflow outcome and the staging directory:
 - profile `mtc-47d`
 - states Certificate Issued, landmark wait, Landmark Issued, Complete
 - two linked certificate records
-- directory and profile page fetched 18 November 2026, quoted in the [TrustAsia report](trust-asia.md)
+- directory and profile page fetched 18 November 2026, quoted in the [TrustAsia report](TrustAsia.md)
 - the `newOrder` request and the order object
 - the standalone response, including `Link` and `Retry-After`
 - the landmark response
